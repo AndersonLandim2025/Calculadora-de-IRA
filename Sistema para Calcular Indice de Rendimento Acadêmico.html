@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRA UFERSA — Pau dos Ferros</title>
+
+<style>
+:root{
+    --p:#086b50;
+    --p2:#064b39;
+    --bg:#f3f6f5;
+    --card:#fff;
+    --txt:#17221f;
+    --muted:#68746f;
+    --line:#dfe7e4;
+    --red:#b42318;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--txt);
+    font:14px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+header{
+    background:linear-gradient(135deg,var(--p2),var(--p));
+    color:#fff;
+    padding:24px 0;
+}
+
+.wrap{
+    max-width:1250px;
+    margin:auto;
+    padding:0 18px;
+}
+
+h1{
+    margin:0;
+    font-size:28px;
+}
+
+h2{
+    margin:0 0 6px;
+    font-size:19px;
+}
+
+h3{
+    margin:0 0 8px;
+}
+
+.sub{
+    opacity:.82;
+    margin:5px 0 0;
+}
+
+nav{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:18px;
+}
+
+.tab{
+    border:0;
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    padding:9px 14px;
+    border-radius:9px;
+    cursor:pointer;
+}
+
+.tab.active{
+    background:#fff;
+    color:var(--p2);
+    font-weight:700;
+}
+
+main{
+    padding:20px 0;
+}
+
+.panel{
+    display:none;
+}
+
+.panel.active{
+    display:block;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:17px;
+    box-shadow:0 4px 15px rgba(15,45,35,.06);
+}
+
+.metric{
+    font-size:30px;
+    font-weight:800;
+    color:var(--p);
+}
+
+.label{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.layout{
+    display:grid;
+    grid-template-columns:1.45fr .8fr;
+    gap:16px;
+    margin-top:16px;
+}
+
+.form{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;
+    gap:8px;
+    align-items:end;
+}
+
+label{
+    font-size:11px;
+    font-weight:700;
+    display:block;
+    margin-bottom:5px;
+}
+
+input,
+select,
+button{
+    font:inherit;
+    border:1px solid #cdd8d4;
+    border-radius:8px;
+    padding:9px;
+    background:#fff;
+}
+
+button{
+    background:var(--p);
+    color:#fff;
+    border:0;
+    font-weight:700;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.secondary{
+    background:#edf4f1;
+    color:var(--p2);
+    border:1px solid var(--line);
+}
+
+.danger{
+    background:#fff1ef;
+    color:var(--red);
+    border:1px solid #efcbc6;
+}
+
+.table{
+    overflow:auto;
+    margin-top:14px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:780px;
+}
+
+th,
+td{
+    padding:9px;
+    border-bottom:1px solid var(--line);
+    text-align:left;
+    font-size:13px;
+}
+
+th{
+    background:#f2f6f4;
+}
+
+.right{
+    text-align:right;
+}
+
+.pill{
+    font-size:11px;
+    font-weight:700;
+    padding:4px 8px;
+    border-radius:99px;
+    background:#e7f5ef;
+    color:var(--p2);
+}
+
+.pill.r{
+    background:#fff0ee;
+    color:var(--red);
+}
+
+.pill.x{
+    background:#edf0ef;
+    color:#5c6965;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.hint{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.5;
+}
+
+.result{
+    margin-top:12px;
+    background:#eff8f4;
+    border:1px solid #d4e9e0;
+    border-radius:10px;
+    padding:12px;
+}
+
+.big{
+    font-size:22px;
+    font-weight:800;
+    color:var(--p);
+}
+
+.grid2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.goal{
+    display:flex;
+    justify-content:space-between;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.empty{
+    text-align:center;
+    color:var(--muted);
+    padding:20px;
+}
+
+footer{
+    padding:30px 0;
+    color:var(--muted);
+    font-size:12px;
+}
+
+@media(max-width:1000px){
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .layout{
+        grid-template-columns:1fr;
+    }
+
+    .form{
+        grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+    }
+
+    .form button{
+        grid-column:1/-1;
+    }
+}
+
+@media(max-width:650px){
+
+    .cards,
+    .grid2{
+        grid-template-columns:1fr;
+    }
+
+    .form{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .form .wide{
+        grid-column:1/-1;
+    }
+
+    .wrap{
+        padding:0 12px;
+    }
+
+    h1{
+        font-size:23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="wrap">
+
+<h1>Calculadora de IRA — UFERSA</h1>
+
+<div class="sub">
+Campus Pau dos Ferros/RN · Controle acadêmico pessoal
+</div>
+
+<nav>
+
+<button class="tab active" data-tab="dash">
+Dashboard
+</button>
+
+<button class="tab" data-tab="disc">
+Disciplinas
+</button>
+
+<button class="tab" data-tab="sim">
+Simulações
+</button>
+
+<button class="tab" data-tab="metas">
+Metas
+</button>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main class="wrap">
+
+
+<!-- DASHBOARD -->
+
+<section id="dash" class="panel active">
+
+<div class="cards">
+
+<div class="card">
+
+<div class="label">
+IRA ATUAL
+</div>
+
+<div class="metric" id="mIra">
+0,0000
+</div>
+
+<div class="label">
+Σ(Nota × CH) ÷ Σ(CH)
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="label">
+CARGA CONSIDERADA
+</div>
+
+<div class="metric" id="mCH">
+0 h
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="label">
+DISCIPLINAS
+</div>
+
+<div class="metric" id="mDisc">
+0
+</div>
+
+<div class="label">
+incluídas no cálculo
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="label">
+REPROVAÇÕES
+</div>
+
+<div class="metric" id="mRep">
+0
+</div>
+
+<div class="label">
+incluídas no IRA
+</div>
+
+</div>
+
+</div>
+
+
+<div class="layout">
+
+<div class="card">
+
+<h2>
+Resumo do cálculo
+</h2>
+
+<p class="hint">
+
+A fórmula utilizada é:
+
+<b>
+IRA = Σ(Nota Final × Carga Horária) ÷ Σ(Carga Horária)
+</b>
+
+As disciplinas trancadas, canceladas, dispensadas e atividades complementares não entram no cálculo.
+
+</p>
+
+<div class="result">
+
+Σ(Nota × CH):
+<b id="sumP">0,00</b>
+
+<br>
+
+Σ(CH):
+<b id="sumC">0</b> h
+
+<br>
+
+<strong>
+IRA:
+<span id="rIra">0,0000</span>
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+Desempenho
+</h2>
+
+<div class="goal">
+<span>Aprovadas</span>
+<b id="ap">0</b>
+</div>
+
+<div class="goal">
+<span>Reprovadas</span>
+<b id="rp">0</b>
+</div>
+
+<div class="goal">
+<span>Fora do cálculo</span>
+<b id="fora">0</b>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- DISCIPLINAS -->
+
+<section id="disc" class="panel">
+
+<div class="card">
+
+<h2>
+Cadastro de disciplinas
+</h2>
+
+<p class="hint">
+
+Informe a nota final efetivamente registrada na disciplina.
+Uma reprovação com nota 6,50, por exemplo, entra no cálculo como:
+
+<b>
+6,50 × carga horária
+</b>
+
+</p>
+
+
+<div class="form">
+
+<div class="wide">
+
+<label>
+Disciplina
+</label>
+
+<input
+id="nome"
+placeholder="Ex.: Cálculo I"
+>
+
+</div>
+
+
+<div>
+
+<label>
+Nota final
+</label>
+
+<input
+id="nota"
+type="number"
+min="0"
+max="10"
+step=".01"
+placeholder="0–10"
+>
+
+</div>
+
+
+<div>
+
+<label>
+Carga horária
+</label>
+
+<input
+id="ch"
+type="number"
+min="1"
+step="1"
+placeholder="Horas"
+>
+
+</div>
+
+
+<div>
+
+<label>
+Situação
+</label>
+
+<select id="sit">
+
+<option>Aprovado</option>
+<option>Reprovado</option>
+<option>Trancado</option>
+<option>Cancelado</option>
+<option>Dispensado</option>
+
+</select>
+
+</div>
+
+
+<div>
+
+<label>
+Semestre
+</label>
+
+<input
+id="sem"
+placeholder="2026.1"
+>
+
+</div>
+
+
+<button onclick="add()">
+Adicionar
+</button>
+
+</div>
+
+
+<div class="actions">
+
+<button
+class="secondary"
+onclick="exportar()"
+>
+Exportar JSON
+</button>
+
+<button
+class="secondary"
+onclick="file.click()"
+>
+Importar JSON
+</button>
+
+<button
+class="danger"
+onclick="limpar()"
+>
+Limpar dados
+</button>
+
+<input
+id="file"
+type="file"
+accept=".json"
+hidden
+>
+
+</div>
+
+
+<div class="table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Disciplina
+</th>
+
+<th>
+Nota
+</th>
+
+<th>
+CH
+</th>
+
+<th>
+Situação
+</th>
+
+<th>
+Sem.
+</th>
+
+<th class="right">
+Nota × CH
+</th>
+
+<th>
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tb">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- SIMULAÇÕES -->
+
+<section id="sim" class="panel">
+
+<div class="grid2">
+
+
+<div class="card">
+
+<h2>
+Simulador de reprovação
+</h2>
+
+<p class="hint">
+
+Selecione uma disciplina e informe a nota final hipotética de reprovação.
+
+O valor deve estar entre 0,00 e 6,99.
+
+</p>
+
+
+<select id="repSel">
+</select>
+
+
+<input
+id="repN"
+type="number"
+min="0"
+max="6.99"
+step=".01"
+value="6.99"
+style="margin-top:8px"
+>
+
+
+<div
+class="result"
+id="repOut"
+>
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+Simulador de 4ª prova
+</h2>
+
+<p class="hint">
+
+Informe a nota final que a disciplina teria após a recuperação.
+
+O sistema recalcula o IRA imediatamente.
+
+</p>
+
+
+<select id="qSel">
+</select>
+
+
+<input
+id="qN"
+type="number"
+min="0"
+max="10"
+step=".01"
+value="7"
+style="margin-top:8px"
+>
+
+
+<div
+class="result"
+id="qOut"
+>
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+Simulador de melhoria
+</h2>
+
+<p class="hint">
+
+Mostra quais disciplinas teriam maior impacto positivo caso a nota fosse elevada para 10,00.
+
+</p>
+
+
+<div class="table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Disciplina
+</th>
+
+<th>
+Nota atual
+</th>
+
+<th>
+CH
+</th>
+
+<th>
+IRA novo
+</th>
+
+<th>
+Ganho
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="mel">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- METAS -->
+
+<section id="metas" class="panel">
+
+<div class="card">
+
+<h2>
+Metas de IRA
+</h2>
+
+<p class="hint">
+
+Calcula o número de pontos ponderados adicionais necessários para alcançar cada meta, considerando a carga horária atualmente cadastrada.
+
+</p>
+
+
+<div id="goals">
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+<div class="wrap">
+
+Sistema local de cálculo acadêmico.
+Os dados são armazenados no navegador através do localStorage.
+
+</div>
+
+</footer>
+
+
+
+<script>
+
+const KEY = "UFERSA_IRA_PRO_V3";
+
+const excluded = [
+    "Trancado",
+    "Cancelado",
+    "Dispensado"
+];
+
+let D = JSON.parse(
+    localStorage.getItem(KEY) || "[]"
+);
+
+
+const $ = id =>
+    document.getElementById(id);
+
+
+
+function save(){
+
+    localStorage.setItem(
+        KEY,
+        JSON.stringify(D)
+    );
+
+}
+
+
+
+function valid(x){
+
+    return !excluded.includes(x.sit)
+        && !x.ac;
+
+}
+
+
+
+function calc(arr = D){
+
+    let ch = 0;
+    let p = 0;
+
+    arr.forEach(x => {
+
+        if(valid(x)){
+
+            ch += Number(x.ch);
+
+            p +=
+                Number(x.nota) *
+                Number(x.ch);
+
+        }
+
+    });
+
+    return {
+
+        ch: ch,
+
+        p: p,
+
+        ira: ch > 0
+            ? p / ch
+            : 0
+
+    };
+
+}
+
+
+
+function f(n,p=2){
+
+    return Number(n).toLocaleString(
+        "pt-BR",
+        {
+            minimumFractionDigits:p,
+            maximumFractionDigits:p
+        }
+    );
+
+}
+
+
+
+function esc(s){
+
+    return String(s).replace(
+        /[&<>"']/g,
+        m => ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[m])
+    );
+
+}
+
+
+
+function add(){
+
+    const nome =
+        $("nome").value.trim();
+
+    const nota =
+        Number($("nota").value);
+
+    const ch =
+        Number($("ch").value);
+
+    const sit =
+        $("sit").value;
+
+    const sem =
+        $("sem").value.trim();
+
+
+    if(
+        !nome ||
+        !Number.isFinite(nota) ||
+        nota < 0 ||
+        nota > 10 ||
+        !Number.isFinite(ch) ||
+        ch <= 0
+    ){
+
+        alert(
+            "Informe a disciplina, uma nota entre 0 e 10 e uma carga horária positiva."
+        );
+
+        return;
+
+    }
+
+
+    D.push({
+
+        nome: nome,
+
+        nota: nota,
+
+        ch: ch,
+
+        sit: sit,
+
+        sem: sem,
+
+        ac: false
+
+    });
+
+
+    $("nome").value = "";
+    $("nota").value = "";
+    $("ch").value = "";
+    $("sem").value = "";
+
+    save();
+
+    render();
+
+}
+
+
+
+function del(i){
+
+    D.splice(i,1);
+
+    save();
+
+    render();
+
+}
+
+
+
+function render(){
+
+    const c = calc();
+
+    const total = D.length;
+
+    const rep =
+        D.filter(
+            x => x.sit === "Reprovado"
+        ).length;
+
+    const ap =
+        D.filter(
+            x => x.sit === "Aprovado"
+        ).length;
+
+
+    $("mIra").textContent =
+        f(c.ira,4);
+
+    $("rIra").textContent =
+        f(c.ira,4);
+
+    $("mCH").textContent =
+        f(c.ch,0) + " h";
+
+    $("mDisc").textContent =
+        D.filter(valid).length;
+
+    $("mRep").textContent =
+        rep;
+
+    $("sumP").textContent =
+        f(c.p);
+
+    $("sumC").textContent =
+        f(c.ch,0);
+
+    $("ap").textContent =
+        ap;
+
+    $("rp").textContent =
+        rep;
+
+    $("fora").textContent =
+        total - D.filter(valid).length;
+
+
+
+    if(D.length){
+
+        $("tb").innerHTML =
+            D.map(
+                (x,i) => `
+
+<tr>
+
+<td>
+${esc(x.nome)}
+</td>
+
+<td>
+${f(x.nota)}
+</td>
+
+<td>
+${x.ch}
+</td>
+
+<td>
+
+<span class="pill
+${
+x.sit === "Reprovado"
+? "r"
+: excluded.includes(x.sit)
+? "x"
+: ""
+}
+">
+
+${esc(x.sit)}
+
+</span>
+
+</td>
+
+<td>
+${esc(x.sem || "-")}
+</td>
+
+<td class="right">
+
+${
+valid(x)
+? f(x.nota * x.ch)
+: "-"
+}
+
+</td>
+
+<td>
+
+<button
+class="danger"
+onclick="del(${i})"
+>
+Excluir
+</button>
+
+</td>
+
+</tr>
+
+`
+            ).join("");
+
+    }else{
+
+        $("tb").innerHTML = `
+
+<tr>
+
+<td
+colspan="7"
+class="empty"
+>
+
+Nenhuma disciplina cadastrada.
+
+</td>
+
+</tr>
+
+`;
+
+    }
+
+
+
+    const options = D.map(
+        (x,i) => `
+
+<option value="${i}">
+
+${esc(x.nome)}
+— ${f(x.nota)}
+
+</option>
+
+`
+    ).join("");
+
+
+    $("repSel").innerHTML =
+        options ||
+        "<option>Nenhuma disciplina</option>";
+
+    $("qSel").innerHTML =
+        options ||
+        "<option>Nenhuma disciplina</option>";
+
+
+
+    const rows =
+        D
+        .filter(valid)
+        .map(x => {
+
+            const simulated =
+                calc(
+                    D.map(
+                        y =>
+                            y === x
+                            ? {...y,nota:10}
+                            : y
+                    )
+                );
+
+            return {
+
+                nome:x.nome,
+
+                nota:x.nota,
+
+                ch:x.ch,
+
+                ira:simulated.ira,
+
+                ganho:
+                    simulated.ira -
+                    c.ira
+
+            };
+
+        })
+        .filter(x => x.ganho > 0)
+        .sort(
+            (a,b) =>
+                b.ganho - a.ganho
+        );
+
+
+
+    if(rows.length){
+
+        $("mel").innerHTML =
+            rows.map(
+                x => `
+
+<tr>
+
+<td>
+${esc(x.nome)}
+</td>
+
+<td>
+${f(x.nota)}
+</td>
+
+<td>
+${x.ch}
+</td>
+
+<td>
+${f(x.ira,4)}
+</td>
+
+<td>
+<b>
++${f(x.ganho,4)}
+</b>
+</td>
+
+</tr>
+
+`
+            ).join("");
+
+    }else{
+
+        $("mel").innerHTML = `
+
+<tr>
+
+<td
+colspan="5"
+class="empty"
+>
+
+Nenhuma melhoria com ganho positivo.
+
+</td>
+
+</tr>
+
+`;
+
+    }
+
+
+
+    const goals =
+        [7,7.5,8,8.5,9,9.5,10];
+
+
+    $("goals").innerHTML =
+        goals.map(
+            g => {
+
+                const need =
+                    g * c.ch - c.p;
+
+                return `
+
+<div class="goal">
+
+<span>
+IRA ${f(g,1)}
+</span>
+
+<b>
+
+${
+need <= 0
+? "Meta atingida"
+: "+" + f(need) + " pontos ponderados"
+}
+
+</b>
+
+</div>
+
+`;
+
+            }
+        ).join("");
+
+
+
+    simRep();
+
+    sim4();
+
+    save();
+
+}
+
+
+
+function simRep(){
+
+    if(!D.length){
+
+        $("repOut").textContent =
+            "Cadastre disciplinas.";
+
+        return;
+
+    }
+
+
+    const i =
+        Number($("repSel").value);
+
+    const n =
+        Number($("repN").value);
+
+
+    if(
+        !D[i] ||
+        !Number.isFinite(n) ||
+        n < 0 ||
+        n >= 7
+    ){
+
+        $("repOut").textContent =
+            "Informe uma nota entre 0 e 6,99.";
+
+        return;
+
+    }
+
+
+    const base =
+        calc();
+
+
+    const simulated =
+        calc(
+            D.map(
+                (x,j) =>
+                    j === i
+                    ? {
+                        ...x,
+                        nota:n,
+                        sit:"Reprovado"
+                    }
+                    : x
+            )
+        );
+
+
+    const delta =
+        simulated.ira -
+        base.ira;
+
+
+    $("repOut").innerHTML = `
+
+IRA atual:
+<b>
+${f(base.ira,4)}
+</b>
+
+<br>
+
+IRA simulado:
+<b>
+${f(simulated.ira,4)}
+</b>
+
+<br>
+
+Variação:
+<b>
+${delta >= 0 ? "+" : ""}
+${f(delta,4)}
+</b>
+
+`;
+
+}
+
+
+
+function sim4(){
+
+    if(!D.length){
+
+        $("qOut").textContent =
+            "Cadastre disciplinas.";
+
+        return;
+
+    }
+
+
+    const i =
+        Number($("qSel").value);
+
+    const n =
+        Number($("qN").value);
+
+
+    if(
+        !D[i] ||
+        !Number.isFinite(n) ||
+        n < 0 ||
+        n > 10
+    ){
+
+        $("qOut").textContent =
+            "Informe uma nota entre 0 e 10.";
+
+        return;
+
+    }
+
+
+    const base =
+        calc();
+
+
+    const simulated =
+        calc(
+            D.map(
+                (x,j) =>
+                    j === i
+                    ? {
+                        ...x,
+                        nota:n
+                    }
+                    : x
+            )
+        );
+
+
+    const delta =
+        simulated.ira -
+        base.ira;
+
+
+    $("qOut").innerHTML = `
+
+IRA atual:
+<b>
+${f(base.ira,4)}
+</b>
+
+<br>
+
+IRA com nota final ${f(n)}:
+<b>
+${f(simulated.ira,4)}
+</b>
+
+<br>
+
+Variação:
+<b>
+${delta >= 0 ? "+" : ""}
+${f(delta,4)}
+</b>
+
+`;
+
+}
+
+
+
+$("repSel").onchange =
+    simRep;
+
+$("repN").oninput =
+    simRep;
+
+$("qSel").onchange =
+    sim4;
+
+$("qN").oninput =
+    sim4;
+
+
+
+$("file").onchange =
+    async e => {
+
+        try{
+
+            const data =
+                JSON.parse(
+                    await e.target.files[0].text()
+                );
+
+
+            if(!Array.isArray(data))
+                throw new Error();
+
+
+            D = data;
+
+            save();
+
+            render();
+
+        }catch{
+
+            alert(
+                "Arquivo JSON inválido."
+            );
+
+        }
+
+
+        e.target.value = "";
+
+    };
+
+
+
+function exportar(){
+
+    const blob =
+        new Blob(
+            [
+                JSON.stringify(
+                    D,
+                    null,
+                    2
+                )
+            ],
+            {
+                type:"application/json"
+            }
+        );
+
+
+    const a =
+        document.createElement("a");
+
+    a.href =
+        URL.createObjectURL(blob);
+
+    a.download =
+        "ira-ufersa-dados.json";
+
+    a.click();
+
+}
+
+
+
+function limpar(){
+
+    if(
+        confirm(
+            "Apagar todos os dados?"
+        )
+    ){
+
+        D = [];
+
+        save();
+
+        render();
+
+    }
+
+}
+
+
+
+document
+.querySelectorAll(".tab")
+.forEach(
+    button => {
+
+        button.onclick = () => {
+
+            document
+            .querySelectorAll(".tab")
+            .forEach(
+                x =>
+                    x.classList.remove(
+                        "active"
+                    )
+            );
+
+
+            document
+            .querySelectorAll(".panel")
+            .forEach(
+                x =>
+                    x.classList.remove(
+                        "active"
+                    )
+            );
+
+
+            button.classList.add(
+                "active"
+            );
+
+
+            $(
+                button.dataset.tab
+            ).classList.add(
+                "active"
+            );
+
+        };
+
+    }
+);
+
+
+
+render();
+
+</script>
+
+</body>
+</html>
